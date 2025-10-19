@@ -1,0 +1,212 @@
+{
+  "createdAt": "2025-08-11T19:34:43.004Z",
+  "updatedAt": "2025-08-13T13:28:35.000Z",
+  "id": "JGJ8aDzm8Ds01msT",
+  "name": "Email tagger",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyMinute" }] },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [-120, 0],
+      "id": "4497badd-e626-4a87-83ae-fe057e0ff2fa",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": { "id": "Bb6dbXSHaCNgk61t", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "=Snippet:  {{ $json.snippet }}\nFrom: {{ $json.From }}\nSubject: {{ $json.Subject }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Job",
+              "description": "Emails related to job applications, career opportunities, recruitment, or work contracts."
+            },
+            {
+              "category": "Finance - Bank",
+              "description": "Emails about banking, invoices, receipts, transactions, budgeting tools, or financial account updates."
+            },
+            {
+              "category": "Social Media",
+              "description": "Emails from or about social platforms (e.g., Facebook, LinkedIn, Instagram) including notifications, friend requests, or account updates."
+            },
+            {
+              "category": "Subscriptions",
+              "description": "Emails related to paid or free recurring services, memberships, or product renewals (e.g., Netflix, newsletters, app subscriptions)."
+            },
+            {
+              "category": "General",
+              "description": "Emails that do not fit into any specific category — casual communication, personal updates, or generic inquiries."
+            },
+            {
+              "category": "Shopping",
+              "description": "Emails about online or in-store purchases, product offers, shipping updates, order confirmations, or return requests."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [140, 0],
+      "id": "0c5bda4d-090e-4460-837e-6131d5000e7f",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "model": { "__rl": true, "mode": "list", "value": "gpt-4o-mini" },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [180, 180],
+      "id": "ff831111-c2fb-4440-8c76-bb685251af8a",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": { "id": "wdag8nujm2WkZd3L", "name": "OpenAi account 2" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": ["Label_4814502460947328769"]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [520, -460],
+      "id": "e570473f-a10c-41c8-beea-fe1f2e01a9a5",
+      "name": "Job Tag",
+      "webhookId": "9d0b0855-599a-4db6-a822-6aa9c610fedf",
+      "credentials": {
+        "gmailOAuth2": { "id": "Bb6dbXSHaCNgk61t", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": ["Label_2"]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [560, -280],
+      "id": "a7f9ec19-4346-44e5-9fef-866d780fd016",
+      "name": "Finance Tag",
+      "webhookId": "9d0b0855-599a-4db6-a822-6aa9c610fedf",
+      "credentials": {
+        "gmailOAuth2": { "id": "Bb6dbXSHaCNgk61t", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": ["Label_4481442136603962386"]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [680, -120],
+      "id": "04cbeedf-e904-47bd-b740-a90981166fb1",
+      "name": "Social Media",
+      "webhookId": "9d0b0855-599a-4db6-a822-6aa9c610fedf",
+      "credentials": {
+        "gmailOAuth2": { "id": "Bb6dbXSHaCNgk61t", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": ["Label_3301915067691260408"]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [700, 60],
+      "id": "bfccc2d3-2bf8-48d9-a73e-d760de64b45b",
+      "name": "Subscription Tag",
+      "webhookId": "9d0b0855-599a-4db6-a822-6aa9c610fedf",
+      "credentials": {
+        "gmailOAuth2": { "id": "Bb6dbXSHaCNgk61t", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": ["Label_833328380400536032"]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [560, 220],
+      "id": "b145ff60-2d76-4426-93ae-cb188db37006",
+      "name": "General",
+      "webhookId": "9d0b0855-599a-4db6-a822-6aa9c610fedf",
+      "credentials": {
+        "gmailOAuth2": { "id": "Bb6dbXSHaCNgk61t", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": ["Label_504462169488686851"]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [540, 420],
+      "id": "b89a65df-1bc5-4f55-99b4-aeb9f7b8d33a",
+      "name": "Shopping",
+      "webhookId": "9d0b0855-599a-4db6-a822-6aa9c610fedf",
+      "credentials": {
+        "gmailOAuth2": { "id": "Bb6dbXSHaCNgk61t", "name": "Gmail account" }
+      }
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [[{ "node": "Text Classifier", "type": "main", "index": 0 }]]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [{ "node": "Job Tag", "type": "main", "index": 0 }],
+        [{ "node": "Finance Tag", "type": "main", "index": 0 }],
+        [{ "node": "Social Media", "type": "main", "index": 0 }],
+        [{ "node": "Subscription Tag", "type": "main", "index": 0 }],
+        [{ "node": "General", "type": "main", "index": 0 }],
+        [{ "node": "Shopping", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": {
+    "node:Gmail Trigger": {
+      "Gmail Trigger": {
+        "lastTimeChecked": 1758067863,
+        "possibleDuplicates": ["1994d2e0b6eafdcb", "1994c55057f5c377"]
+      }
+    }
+  },
+  "meta": { "templateCredsSetupCompleted": true },
+  "pinData": {},
+  "versionId": "cde11eef-db89-4a16-b93e-23979562cdb2",
+  "triggerCount": 1,
+  "tags": []
+}
